@@ -1,0 +1,26 @@
+{
+  "name": "minerva-data-admin",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Minerva (UT ALPFA analytics) data admin and member portal",
+  "type": "module",
+  "scripts": {
+    "serve": "python3 -m http.server 4173 --directory ..",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "emulators": "firebase emulators:start",
+    "test:firebase": "firebase emulators:exec --only firestore,auth --project demo-minerva \"NODE_OPTIONS=--no-experimental-require-module node --test --test-concurrency=1 tests/firebase/rules.test.mjs tests/firebase/store.test.mjs tests/firebase/api.test.mjs\""
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "firebase": "^13.0.0"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase-tools": "^15.33.0"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.6"
+  }
+}

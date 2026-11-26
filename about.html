@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About · Minerva</title>
+<meta name="description" content="James Smieja, Co-Founder and CEO of Willows Peak LLC, Director of Internal Relations at ALPFA UT Austin, and designer and developer of Minerva.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#111213">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Minerva">
+<meta property="og:title" content="About · Minerva">
+<meta property="og:description" content="James Smieja, Co-Founder and CEO of Willows Peak LLC, Director of Internal Relations at ALPFA UT Austin, and designer and developer of Minerva.">
+<meta property="og:url" content="https://minerva-murex.vercel.app/about.html">
+<meta property="og:image" content="https://minerva-murex.vercel.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Minerva: The future is written in data. A particle sphere beside the headline.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://minerva-murex.vercel.app/about.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=JetBrains+Mono:wght@300;400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.bio { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: 80px; padding: 80px 0 100px; border-bottom: 1px solid var(--line); align-items: start; }
+.portrait { position: sticky; top: 130px; }
+.portrait .ph { position: relative; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4 / 5; background: #1a1c1c; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; filter: saturate(.82) contrast(1.02); transition: transform 1.6s cubic-bezier(.16,1,.3,1), filter .8s; }
+.portrait:hover img { transform: scale(1.025); filter: saturate(1) contrast(1.02); }
+.portrait .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,18,19,0) 60%, rgba(17,18,19,.55) 100%); pointer-events: none; }
+.portrait .tag { position: absolute; left: 18px; bottom: 16px; z-index: 1; font-family: var(--mono); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: rgba(233,238,236,.8); }
+.portrait .cap { display: flex; justify-content: space-between; margin-top: 14px; font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--cream-faint); }
+.bio h1.display { margin-top: 22px; }
+.bio .role { margin-top: 26px; font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--cream-soft); line-height: 2; }
+.bio .role b { font-weight: 400; color: var(--teal); }
+.bio .text { margin-top: 44px; padding-top: 34px; border-top: 1px solid var(--line); max-width: 640px; }
+.bio .text p { font-size: 17px; }
+.bio .text p + p { margin-top: 20px; }
+.bio .text p:first-child::first-letter { font-family: var(--serif); float: left; font-size: 64px; line-height: .86; padding: 6px 12px 0 0; color: var(--cream); }
+.bio .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 44px; }
+.cta.ghost { border-color: var(--line); background: none; }
+@media (max-width: 1000px) {
+  .bio { grid-template-columns: minmax(0,1fr); gap: 50px; padding: 50px 0 70px; }
+  .portrait { position: static; max-width: 440px; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="owl" viewBox="0 0 48 48">
+    <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 13.5C20.5 7.5 8.5 8.5 9.2 19.5C9.8 28.5 17.5 33 24 38.5C30.5 33 38.2 28.5 38.8 19.5C39.5 8.5 27.5 7.5 24 13.5Z"/>
+      <path d="M24 13.5V22"/>
+      <path d="M5.5 21C4.5 32.5 12.5 42.5 24 44.5C35.5 42.5 43.5 32.5 42.5 21"/>
+      <path d="M11 38.5L8.5 42M37 38.5L39.5 42"/>
+    </g>
+    <g fill="currentColor">
+      <circle cx="17.6" cy="21.2" r="3.1"/>
+      <circle cx="30.4" cy="21.2" r="3.1"/>
+      <path d="M24 24.2L22.5 27.6L24 30.6L25.5 27.6Z"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="grain"></div>
+<div class="frame"><i></i><i></i><i></i><i></i></div>
+
+<header class="top">
+    <a href="index.html" class="brand" aria-label="Minerva home">
+      <svg><use href="#owl"/></svg>
+      <span class="rule"></span>
+      <span class="wordmark">Minerva</span>
+    </a>
+    <nav class="main">
+      <a href="mission.html"><span>01</span>Mission</a>
+      <a href="work.html"><span>02</span>Work</a>
+      <a href="about.html" aria-current="page"><span>03</span>About</a>
+      <a href="contact.html"><span>04</span>Contact</a>
+    </nav>
+</header>
+
+<main>
+<section class="bio">
+  <div class="portrait rv">
+    <div class="ph"><img src="assets/james-smieja.webp" alt="Portrait of James Smieja in a dark suit and light blue shirt, standing in front of a green paneled door" width="900" height="1350"><span class="tag">Austin, Texas</span></div>
+    <div class="cap"><span>Fig. 01</span><span>The builder</span></div>
+  </div>
+  <div>
+    <div class="eyebrow rv"><b>03</b> About</div>
+    <h1 class="display rv">James<br><em>Smieja</em></h1>
+    <p class="role rv"><b>Co-Founder &amp; CEO</b> · Willows Peak LLC<br>Director of Internal Relations · ALPFA UT Austin<br>Designer &amp; developer of Minerva</p>
+    <div class="text">
+      <p class="rv">I co-founded Willows Peak in 2021 and have led it as CEO since, growing a digital media company to an audience of more than 900,000 and managing over $1.7 million in cumulative revenue. Running it taught me to treat every decision as a capital allocation question: where to reinvest, which costs to cut, and which revenue streams will actually scale.</p>
+      <p class="rv">That same discipline is behind Minerva. As Director of Internal Relations for ALPFA at the University of Texas at Austin, I watched the chapter’s numbers live in a dozen spreadsheets that never agreed. So I designed and built one platform end to end, from the data pipeline and permission model to the dashboards and monthly board reports, with one rule in mind: <strong>an executive should be able to trust a number without asking where it came from.</strong></p>
+      <p class="rv">I also serve as Data &amp; CRM Manager on the Corporate Development Committee of ALPFA’s Austin professional chapter, where I keep sponsorship and partnership records accurate and report on fundraising performance to leadership.</p>
+    </div>
+    <div class="stats rv" style="--n:3;margin-top:44px">
+      <div><div class="v">$1.7M<small>+</small></div><div class="k">cumulative revenue managed, 2021–2025</div></div>
+      <div><div class="v">900K<small>+</small></div><div class="k">audience built from the ground up</div></div>
+      <div><div class="v">16<small>%</small></div><div class="k">year-over-year growth after rebuilding the business model</div></div>
+    </div>
+    <ol class="rows rv">
+      <li><span class="num">01</span><h3>Operating</h3><p>Setting strategy, allocating capital and managing the economics of a company I co-founded.</p></li>
+      <li><span class="num">02</span><h3>Analysis</h3><p>Turning raw data into a clear recommendation a board can act on.</p></li>
+      <li><span class="num">03</span><h3>Systems</h3><p>Building tools with controls, audit trails and permissions designed in from day one.</p></li>
+    </ol>
+    <div class="actions rv">
+      <a class="cta" href="https://www.linkedin.com/in/jamessmieja" target="_blank" rel="noopener">Connect on LinkedIn <i>↗</i></a>
+      <a class="cta ghost" href="contact.html">Get in touch <i>→</i></a>
+    </div>
+  </div>
+</section>
+
+<section class="next rv">
+  <div class="eyebrow"><b>04</b> Next · Contact</div>
+  <a class="big" href="contact.html"><span>Start a <em>conversation</em></span> <i>→</i></a>
+</section>
+</main>
+
+<footer class="base">
+  <span>© <span id="yr">2026</span> Minerva · ALPFA UT Austin</span>
+  <span><a href="index.html">Homepage</a> &nbsp;·&nbsp; <a href="data-admin/console.html">Enter Minerva →</a></span>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

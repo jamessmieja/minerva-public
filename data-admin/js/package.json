@@ -1,0 +1,4 @@
+{
+  "//": "Browser scripts that the tests and the server also load with require(); keep them CommonJS.",
+  "type": "commonjs"
+}

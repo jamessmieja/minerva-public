@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>Minerva · Dashboard</title>
+<meta name="description" content="Minerva officer dashboard: executive summary, membership, events and HOA points.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=JetBrains+Mono:wght@300;400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="style-c">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="owl" viewBox="0 0 48 48">
+    <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 13.5C20.5 7.5 8.5 8.5 9.2 19.5C9.8 28.5 17.5 33 24 38.5C30.5 33 38.2 28.5 38.8 19.5C39.5 8.5 27.5 7.5 24 13.5Z"/>
+      <path d="M24 13.5V22"/>
+      <path d="M5.5 21C4.5 32.5 12.5 42.5 24 44.5C35.5 42.5 43.5 32.5 42.5 21"/>
+      <path d="M11 38.5L8.5 42M37 38.5L39.5 42"/>
+    </g>
+    <g fill="currentColor">
+      <circle cx="17.6" cy="21.2" r="3.1"/>
+      <circle cx="30.4" cy="21.2" r="3.1"/>
+      <path d="M24 24.2L22.5 27.6L24 30.6L25.5 27.6Z"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="stage"></div>
+<div class="grain"></div>
+<div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<div class="shell">
+  <aside class="side">
+    <a href="../index.html" class="brand" aria-label="Minerva home">
+      <svg class="owl"><use href="#owl"/></svg>
+      <span class="rule"></span>
+      <span class="wordmark">Minerva</span>
+    </a>
+    <div class="brand-sub">ALPFA Analytics · UT Austin</div>
+    <nav class="nav" aria-label="Sections"><a href="dashboard.html#executive" data-nav="executive"><span>01</span>Executive</a><a href="dashboard.html#membership" data-nav="membership"><span>02</span>Membership</a><a href="dashboard.html#events" data-nav="events"><span>03</span>Events</a><a href="dashboard.html#hoa" data-nav="hoa"><span>04</span>HOA Points</a><a href="dashboard.html#reports" data-nav="reports"><span>05</span>Reports</a><a href="dashboard.html#analytics" data-nav="analytics"><span>06</span>Analytics</a><a href="console.html" data-nav="console"><span>07</span>Data admin</a><a href="member.html" data-nav="member"><span>08</span>Member portal</a></nav>
+    <div class="side-foot">
+      <a href="../index.html" class="back">← Homepage</a>
+      <a href="import.html" class="back">Sample demo</a>
+      <div class="me"><span class="avatar" id="me-initials">—</span><div><b id="me-name">Not signed in</b><small id="me-role">—</small></div></div>
+      <button class="btn small quiet" id="sign-out" hidden>Sign out</button>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div><div class="eyebrow crumb" id="crumb">Dashboard</div><h1 id="title">Dashboard</h1></div>
+      <div class="chips"><div class="seg" id="mode-switch" role="group" aria-label="Whose attendance to count" hidden><button data-mode="all">All turnout</button><button data-mode="paid">Paid members</button><button data-mode="unpaid">Unpaid &amp; guests</button></div><span class="chip hide-sm">Fall 2026</span><span class="avatar" id="top-initials" aria-hidden="true">—</span></div>
+    </div>
+    <div id="view" style="margin-top:30px" aria-live="polite"><section class="card empty"><div class="serif">Loading…</div></section></div>
+  </main>
+</div>
+<script src="js/ingest.js"></script>
+<script src="js/permissions.js"></script>
+<script type="module" src="js/live/dashboard.js"></script>
+</body>
+</html>

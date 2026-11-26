@@ -1,0 +1,19 @@
+node_modules/
+.vercel/
+.env
+.env.*
+!.env.example
+*.pem
+service-account*.json
+*-debug.log
+.vercel
+.env*
+
+# not part of Minerva (kept local)
+Longview-1919-Infographic.pdf
+longview-1919-infographic.html
+.claude/
+
+# local test harness (stub data, never deployed)
+data-admin/_harness*
+data-admin/js/live/_stub*

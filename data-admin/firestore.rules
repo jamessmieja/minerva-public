@@ -1,0 +1,100 @@
+rules_version = '2';
+
+// Minerva · Firestore security rules
+//
+// Roles live in Firebase Auth custom claims, set only by the server:
+//   roles: ['executive', 'analytics', 'internal_relations', 'finance', 'committee_chair']
+//          (any combination; empty = a general member)    memberId: the member's directory id
+// The permission functions below must match data-admin/js/permissions.js;
+// tests/firebase/rules.test.mjs checks every role against both.
+// Dashboards for Finance and Committee Chairs go through /api/dashboard-data,
+// which leaves out contact details, so those roles need no direct reads here.
+// Browsers may READ what they're allowed to see. Almost every WRITE goes
+// through the server (Admin SDK), which bypasses these rules and is the only
+// code that can create attendance or points. The one exception: a member
+// creating their own pending correction request.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn()  { return request.auth != null; }
+    // Tokens issued before roles existed say role: 'officer'; treat them as Executive + Internal Relations
+    // until the next sign-in rewrites the claims.
+    function roles()     {
+      return !signedIn() ? []
+        : request.auth.token.get('roles', null) is list ? request.auth.token.roles
+        : request.auth.token.get('role', '') == 'officer' ? ['executive', 'internal_relations'] : [];
+    }
+    function hasAny(r)   { return roles().hasAny(r); }
+    function contacts()  { return hasAny(['executive', 'analytics', 'internal_relations']); }   // viewContacts
+    function dataOps()   { return hasAny(['internal_relations']); }                             // dataOps
+    function corrections() { return hasAny(['executive', 'analytics', 'internal_relations']); } // decideCorrections
+    function finance()   { return hasAny(['executive', 'finance']); }                          // viewFinance
+    function rolesAdmin() { return hasAny(['executive']); }                                     // manageRoles
+    function memberId()  { return signedIn() ? request.auth.token.get('memberId', null) : null; }
+    function owns(data)  { return memberId() != null && data.memberId == memberId(); }
+
+    // ---------- directory ----------
+    match /members/{id} {
+      allow read: if contacts() || (memberId() != null && id == memberId());
+      allow write: if false;                       // officers edit through the server (uniqueness checks + audit)
+    }
+    match /memberKeys/{key}   { allow read: if contacts(); allow write: if false; }   // eid:/email:/phone: uniqueness index
+
+    // ---------- reference data everyone signed in may read ----------
+    match /events/{id}        { allow read: if signedIn(); allow write: if false; }
+    match /categories/{id}    { allow read: if signedIn(); allow write: if false; }
+
+    // chapter standings for the member portal: sorted totals (no names) and the top 10
+    // also holds the public top 10 (names and points), so only members and officers may read it
+    match /stats/{id}         { allow read: if memberId() != null || roles().size() > 0; allow write: if false; }
+
+    // ---------- verified credit: read-only, and only your own ----------
+    match /attendance/{id}    { allow read: if contacts() || owns(resource.data); allow write: if false; }
+    match /points/{id}        { allow read: if contacts() || owns(resource.data); allow write: if false; }
+
+    // ---------- correction requests ----------
+    // Listed events use the id "<memberId>__<eventId>", so a member can have only
+    // one request per event. Unlisted events use "<memberId>__other__<anything>".
+    match /corrections/{id} {
+      allow read: if corrections() || owns(resource.data);
+      allow create: if memberId() != null
+        && request.resource.data.keys().hasOnly(['memberId', 'eventId', 'eventName', 'approxDate', 'explanation', 'status', 'createdAt'])
+        && request.resource.data.memberId == memberId()
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.explanation is string
+        && request.resource.data.explanation.size() >= 15 && request.resource.data.explanation.size() <= 1000
+        && request.resource.data.approxDate is string && request.resource.data.approxDate.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && request.resource.data.eventName is string && request.resource.data.eventName.size() >= 3 && request.resource.data.eventName.size() <= 120
+        && (
+          (request.resource.data.eventId is string
+            && id == memberId() + '__' + request.resource.data.eventId
+            && exists(/databases/$(database)/documents/events/$(request.resource.data.eventId))
+            && !exists(/databases/$(database)/documents/attendance/$(memberId() + '_' + request.resource.data.eventId)))
+          || (request.resource.data.eventId == null && id.matches('^' + memberId() + '__other__[A-Za-z0-9_-]{6,40}$'))
+        );
+      allow update, delete: if false;              // decisions go through the server so approvals use the credit function
+    }
+
+    // ---------- pipeline records: Internal Relations reads, server writes ----------
+    match /reviewItems/{id}   { allow read: if dataOps(); allow write: if false; }
+    match /importRuns/{id}    { allow read: if dataOps(); allow write: if false; }
+    match /sources/{id}       { allow read: if dataOps(); allow write: if false; }
+    match /decisions/{id}     { allow read: if dataOps(); allow write: if false; }
+    match /sheetTabs/{id}     { allow read: if dataOps(); allow write: if false; }   // HOA spreadsheet tabs and their status
+    // who signed up for an event (from sign-up tabs): IR and Executive, and each member their own
+    match /rsvps/{id}         { allow read: if dataOps() || rolesAdmin() || owns(resource.data); allow write: if false; }
+    // event feedback responses (uploaded by Executive): Executive only
+    match /feedback/{id}      { allow read: if rolesAdmin(); allow write: if false; }
+
+    // ---------- admin ----------
+    match /reports/{id}       { allow read, write: if false; }   // monthly reports, served by the API to Executive, IR and Analytics
+    match /cache/{id}         { allow read, write: if false; }   // the server's copy of chapter data for dashboards (api/_lib/snapshot.mjs)
+    match /audit/{id}         { allow read: if rolesAdmin(); allow write: if false; }
+    // Reserved for financial records (none stored yet): Executive and Finance only.
+    match /finances/{document=**} { allow read: if finance(); allow write: if false; }
+
+    // fingerprints and anything not listed above: nobody from a browser
+    match /{document=**}      { allow read, write: if false; }
+  }
+}

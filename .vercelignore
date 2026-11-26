@@ -1,0 +1,28 @@
+# Only the site and the server routes are deployed.
+.claude
+*.log
+.env*
+!.env.example
+data-admin/node_modules
+data-admin/tests
+data-admin/supabase
+data-admin/.firebaserc
+data-admin/firebase.json
+data-admin/firestore.indexes.json
+# not part of Minerva
+ALPFA Analytics Platform - Committee Build Plan.html
+Longview-1919-Infographic.pdf
+longview-1919-infographic.html
+index-fluid.html
+
+# local test harness
+data-admin/_harness*
+data-admin/js/live/_stub*
+
+# internal docs and config (not needed to serve the site)
+.github
+data-admin/README.md
+data-admin/firestore.rules
+data-admin/.gitignore
+data-admin/.env.example
+data-admin/scripts

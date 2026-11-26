@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /data-admin/
+Disallow: /api/
+
+Sitemap: https://minerva-murex.vercel.app/sitemap.xml

@@ -1,0 +1,4 @@
+{
+  "//": "Browser ES modules (loaded with <script type=module>).",
+  "type": "module"
+}

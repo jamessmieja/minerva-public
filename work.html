@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work · Minerva</title>
+<meta name="description" content="Case study: how ALPFA UT Austin replaced scattered spreadsheets with a governed analytics platform.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#111213">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Minerva">
+<meta property="og:title" content="Work · Minerva">
+<meta property="og:description" content="Case study: how ALPFA UT Austin replaced scattered spreadsheets with a governed analytics platform.">
+<meta property="og:url" content="https://minerva-murex.vercel.app/work.html">
+<meta property="og:image" content="https://minerva-murex.vercel.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Minerva: The future is written in data. A particle sphere beside the headline.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://minerva-murex.vercel.app/work.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=JetBrains+Mono:wght@300;400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="owl" viewBox="0 0 48 48">
+    <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 13.5C20.5 7.5 8.5 8.5 9.2 19.5C9.8 28.5 17.5 33 24 38.5C30.5 33 38.2 28.5 38.8 19.5C39.5 8.5 27.5 7.5 24 13.5Z"/>
+      <path d="M24 13.5V22"/>
+      <path d="M5.5 21C4.5 32.5 12.5 42.5 24 44.5C35.5 42.5 43.5 32.5 42.5 21"/>
+      <path d="M11 38.5L8.5 42M37 38.5L39.5 42"/>
+    </g>
+    <g fill="currentColor">
+      <circle cx="17.6" cy="21.2" r="3.1"/>
+      <circle cx="30.4" cy="21.2" r="3.1"/>
+      <path d="M24 24.2L22.5 27.6L24 30.6L25.5 27.6Z"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="grain"></div>
+<div class="frame"><i></i><i></i><i></i><i></i></div>
+
+<header class="top">
+    <a href="index.html" class="brand" aria-label="Minerva home">
+      <svg><use href="#owl"/></svg>
+      <span class="rule"></span>
+      <span class="wordmark">Minerva</span>
+    </a>
+    <nav class="main">
+      <a href="mission.html"><span>01</span>Mission</a>
+      <a href="work.html" aria-current="page"><span>02</span>Work</a>
+      <a href="about.html"><span>03</span>About</a>
+      <a href="contact.html"><span>04</span>Contact</a>
+    </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="eyebrow rv"><b>02</b> Work · Case study</div>
+  <h1 class="display rv">From scattered spreadsheets<br>to one source of <em>truth.</em></h1>
+  <p class="lede rv">How ALPFA UT Austin replaced a patchwork of Google Sheets and Forms with a governed analytics platform for its officers and members.</p>
+  <dl class="meta rv">
+    <div><dt>Organization</dt><dd>ALPFA UT Austin</dd></div>
+    <div><dt>Role</dt><dd>Design &amp; engineering</dd></div>
+    <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
+    <div><dt>Stack</dt><dd>JavaScript · Firebase · Vercel</dd></div>
+  </dl>
+</section>
+
+<section class="sec">
+  <div class="lab rv"><b>01</b>The problem</div>
+  <div>
+    <h2 class="rv">The data existed.<br><em>Trust in it didn’t.</em></h2>
+    <p class="rv" style="max-width:680px">Member, attendance and points data lived in separate Google Sheets and Forms. Officers spent hours copying records, removing duplicates and rebuilding reports by hand. Numbers disagreed from one report to the next, and history disappeared whenever a roster was overwritten.</p>
+    <p class="rv" style="max-width:680px">The result: <strong>no reliable way to see trends, compare semesters, or hold members accountable</strong> in a way they could check for themselves.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="lab rv"><b>02</b>The approach</div>
+  <div>
+    <h2 class="rv">Fix the foundation first,<br>then build <em>upward.</em></h2>
+    <div class="cols rv">
+      <div><span class="num">01</span><h3>Clean intake</h3><p>Sign-in sheets and CSV or Excel uploads are mapped, validated and matched to members before anything is saved. Duplicates and errors are caught at the door.</p></div>
+      <div><span class="num">02</span><h3>A decision layer</h3><p>Dashboards, member portfolios and monthly board reports answer the questions officers actually ask, in plain English.</p></div>
+      <div><span class="num">03</span><h3>Controls</h3><p>Role-based access, server-side checks on every change, and an audit log that cannot be edited from the app.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="lab rv"><b>03</b>What we built</div>
+  <div>
+    <h2 class="rv">A walk through <em>the platform.</em></h2>
+    <figure class="shot rv">
+      <div class="img"><img src="assets/work/executive.webp" alt="Executive summary dashboard with key figures and a turnout-by-event bar chart" loading="lazy" width="1440" height="810"></div>
+      <figcaption><b>3.1</b><span><strong>Executive summary.</strong> Turnout by event, split into paid members, sign-ins awaiting review, and guests. Hover any bar for the full breakdown.</span></figcaption>
+    </figure>
+    <div class="shots-2">
+    <figure class="shot rv">
+      <div class="img"><img src="assets/work/event.webp" alt="Event page listing plain-English findings and uploaded feedback" loading="lazy" width="1440" height="810"></div>
+      <figcaption><b>3.2</b><span><strong>Event pages.</strong> Every event explains itself: turnout against similar events, the show-up rate, who was docked for not attending, and who hasn’t been yet.</span></figcaption>
+    </figure>
+    <figure class="shot rv">
+      <div class="img"><img src="assets/work/portfolio.webp" alt="Member portfolio with a points-over-time chart against the chapter median" loading="lazy" width="1440" height="810"></div>
+      <figcaption><b>3.3</b><span><strong>Member portfolios.</strong> Running points against the chapter median, attendance history, and every adjustment with its reason.</span></figcaption>
+    </figure>
+    </div>
+    <figure class="shot rv">
+      <div class="img"><img src="assets/work/report.webp" alt="Board report scorecard with key figures, an events table and takeaways" loading="lazy" width="1440" height="810"></div>
+      <figcaption><b>3.4</b><span><strong>Monthly board reports.</strong> Generated automatically each month, or on demand for any span up to a year. Each one is frozen for the record, with officer notes and a print-ready layout.</span></figcaption>
+    </figure>
+    <div class="shots-2">
+    <figure class="shot rv">
+      <div class="img"><img src="assets/work/analytics.webp" alt="Scatter matrix of member behaviour with correlation circles" loading="lazy" width="1440" height="810"></div>
+      <figcaption><b>3.5</b><span><strong>Analytics.</strong> Scatter matrices, similarity, forecasting and survival curves, each followed by a plain-English summary of what it says.</span></figcaption>
+    </figure>
+    <figure class="shot rv">
+      <div class="img"><img src="assets/work/leaderboard.webp" alt="HOA points leaderboard with rank changes and points by category" loading="lazy" width="1440" height="810"></div>
+      <figcaption><b>3.6</b><span><strong>HOA points.</strong> A live leaderboard with rank movement and a breakdown by category.</span></figcaption>
+    </figure>
+    <figure class="shot rv">
+      <div class="img"><img src="assets/work/import.webp" alt="Import review screen flagging duplicates and errors" loading="lazy" width="1440" height="810"></div>
+      <figcaption><b>3.7</b><span><strong>Data intake.</strong> Every import is previewed first: columns mapped, duplicates skipped, and errors flagged before they reach the record.</span></figcaption>
+    </figure>
+    <figure class="shot rv">
+      <div class="img"><img src="assets/work/audit.webp" alt="Audit log listing recent officer actions" loading="lazy" width="1440" height="810"></div>
+      <figcaption><b>3.8</b><span><strong>Governance.</strong> Six roles control access, and every action lands in an audit log that only Executive can read.</span></figcaption>
+    </figure>
+    </div>
+    <p class="note rv">All screens shown with invented sample data. No real member information appears on this site.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="lab rv"><b>04</b>Outcomes</div>
+  <div>
+    <h2 class="rv">What <em>changed.</em></h2>
+    <div class="stats rv">
+      <div><div class="v">1</div><div class="k">source of truth for members, events, attendance and points, kept across semesters</div></div>
+      <div><div class="v">6</div><div class="k">roles, with permissions enforced on the server and in the database rules</div></div>
+      <div><div class="v">121</div><div class="k">automated tests, run against a live database emulator before each release</div></div>
+      <div><div class="v">~5</div><div class="k">database reads per dashboard load, so the chapter runs it on a free plan</div></div>
+    </div>
+    <p class="rv" style="margin-top:44px;max-width:680px">Board reports now write themselves at the start of each month. Point deductions are recorded with a reason and visible to the member they affect. And when a number is questioned, the answer is one click away: who recorded it, when, and why.</p>
+  </div>
+</section>
+
+<section class="next rv">
+  <div class="eyebrow"><b>03</b> Next · About</div>
+  <a class="big" href="about.html"><span>Meet the <em>builder</em></span> <i>→</i></a>
+</section>
+</main>
+
+<footer class="base">
+  <span>© <span id="yr">2026</span> Minerva · ALPFA UT Austin</span>
+  <span><a href="index.html">Homepage</a> &nbsp;·&nbsp; <a href="data-admin/console.html">Enter Minerva →</a></span>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
